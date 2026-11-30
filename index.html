@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pitch Dashboard</title>
+  <meta name="description" content="Stock-pitch workbench on the Applied Security Analysis framework: EPV, PV of competitive advantage, market-implied value of growth.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%231d4ed8%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 font-family=%22monospace%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22white%22%3EPV%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="row1">
+      <div class="brand">
+        <h1>Pitch Dashboard</h1>
+        <p>Applied Security Analysis framework <span class="info" id="data-note" data-tip="">i</span></p>
+      </div>
+      <div class="step">
+        <div class="eyebrow">1 · Choose a view</div>
+        <div class="seg" id="views" role="group" aria-label="Views">
+          <button data-view="workbench"><b>Workbench</b><small>start here</small></button>
+          <button data-view="valuation"><b>Valuation</b><small>EV decomposed</small></button>
+          <button data-view="roic"><b>ROIC</b><small>moat evidence</small></button>
+          <button data-view="growth"><b>Growth</b><small>what price needs</small></button>
+          <button data-view="thesis"><b>Thesis</b><small>write the pitch</small></button>
+          <button data-view="research"><b>Research</b><small>filings &amp; calls</small></button>
+          <button data-view="watchlist"><b>Watchlist</b><small>all companies</small></button>
+          <button data-view="inputs"><b>Inputs</b><small>sort &amp; audit</small></button>
+        </div>
+      </div>
+      <div class="step">
+        <div class="eyebrow">2 · Choose a company</div>
+        <div class="chips" id="tickers" role="group" aria-label="Company"></div>
+      </div>
+    </div>
+    <div class="row2">
+      <button class="btn reset" id="btn-reset" data-tip="Return every input to the model's values">Reset</button>
+      <button class="btn" id="btn-guide" aria-label="Guide">?</button>
+      <button class="btn" id="btn-pin" data-tip="Freeze the current scenario. The change line under each headline number then measures distance from it.">Pin baseline</button>
+      <span class="baseline-note" id="baseline-note">Baseline: model values</span>
+      <span class="spacer"></span>
+      <button class="btn" id="btn-present" data-tip="Projector mode, six slides. Arrow keys to move, Esc to leave.">Present</button>
+      <div class="menu" id="menu-export">
+        <button class="btn primary" id="btn-export" aria-haspopup="true">Export ▾</button>
+        <div class="menu-list" role="menu">
+          <button data-export="summary">Copy text summary</button>
+          <button data-export="csv">Download history (CSV)</button>
+          <button data-export="scenario">Download scenario (JSON)</button>
+          <button data-export="thesis">Download thesis file (JSON)</button>
+        </div>
+      </div>
+      <button class="btn" id="btn-share" data-tip="Copy a link that reopens exactly this scenario">Share link</button>
+    </div>
+  </header>
+
+  <main class="layout" id="layout">
+    <aside class="panel" id="panel" aria-label="Inputs"></aside>
+    <section class="main">
+      <div id="kpis" aria-label="Headline numbers"></div>
+      <div id="view" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <div id="present" hidden>
+    <div class="p-top">
+      <div class="t" id="p-title"></div>
+      <div class="n" id="p-n"></div>
+      <button class="btn" id="p-prev">←</button>
+      <button class="btn" id="p-next">→</button>
+      <button class="btn" id="p-exit">Exit (Esc)</button>
+    </div>
+    <div class="p-body" id="p-body"></div>
+  </div>
+
+  <dialog id="guide">
+    <div class="eyebrow">Quick guide</div>
+    <h2>How to use this dashboard</h2>
+    <div class="gstep"><div class="k">1</div><div><h3>Start on Workbench</h3><p>It lists every part of the pitch template, which parts are calculated for you, and which ones you still have to write. Click a row to jump there.</p></div></div>
+    <div class="gstep"><div class="k">2</div><div><h3>Yellow means you can type</h3><p>Yellow boxes are the only editable places: model inputs on the left, thesis text on the Thesis page. Everything else is calculated. Hover <b>i</b> to see where a number comes from.</p></div></div>
+    <div class="gstep"><div class="k">3</div><div><h3>Read the headline numbers</h3><p>The three bands under the top bar: what the market expects, how good the business is, and what our view is worth. Hover a label for its formula.</p></div></div>
+    <div class="gstep"><div class="k">4</div><div><h3>Check sources on Research</h3><p>Latest 10-K, 10-Q and earnings releases from SEC EDGAR, updated every weekday, plus links to Google Finance (call transcripts) and the IR site.</p></div></div>
+    <div class="gstep"><div class="k">5</div><div><h3>Save or share</h3><p><b>Share link</b> copies a link to your exact inputs. Thesis text is saved in this browser; <b>Export → thesis file</b> to put it on GitHub.</p></div></div>
+    <div class="gfoot">
+      <button class="btn primary" id="guide-start">Start with Workbench</button>
+      <button class="btn" id="guide-close">Look around on my own</button>
+      <label class="small muted"><input type="checkbox" id="guide-hide"> Don't show this again</label>
+    </div>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
