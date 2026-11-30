@@ -1,0 +1,75 @@
+{
+ "about": "Watchlist registry. Add a company: run scripts/extract_model.py, then add an entry here (cik/exchange/ir are optional; cik is looked up automatically). Peers are drawn next to the company in the ROIC view (max 3).",
+ "default": "CMG",
+ "companies": [
+  {
+   "ticker": "CMG",
+   "name": "Chipotle Mexican Grill",
+   "sector": "Restaurants",
+   "peers": [
+    "MCD",
+    "SHAK"
+   ],
+   "tags": [
+    "course case"
+   ],
+   "cik": 1058090,
+   "exchange": "NYSE",
+   "ir": "https://ir.chipotle.com"
+  },
+  {
+   "ticker": "MCD",
+   "name": "McDonald's",
+   "sector": "Restaurants",
+   "peers": [
+    "CMG",
+    "SHAK"
+   ],
+   "tags": [
+    "course case"
+   ],
+   "cik": 63908,
+   "exchange": "NYSE",
+   "ir": "https://corporate.mcdonalds.com/corpmcd/investors.html"
+  },
+  {
+   "ticker": "SHAK",
+   "name": "Shake Shack",
+   "sector": "Restaurants",
+   "peers": [
+    "CMG",
+    "MCD"
+   ],
+   "tags": [
+    "course case"
+   ],
+   "cik": 1620533,
+   "exchange": "NYSE",
+   "ir": "https://investor.shakeshack.com"
+  },
+  {
+   "ticker": "UBER",
+   "name": "Uber Technologies",
+   "sector": "Platforms",
+   "peers": [],
+   "tags": [
+    "course case"
+   ],
+   "cik": 1543151,
+   "exchange": "NYSE",
+   "ir": "https://investor.uber.com"
+  },
+  {
+   "ticker": "AAPL",
+   "name": "Apple",
+   "sector": "Technology",
+   "peers": [],
+   "tags": [
+    "course case"
+   ],
+   "cik": 320193,
+   "exchange": "NASDAQ",
+   "ir": "https://investor.apple.com"
+  }
+ ]
+}

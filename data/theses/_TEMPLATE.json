@@ -1,0 +1,62 @@
+{
+ "ticker": "XXXX",
+ "status": "draft",
+ "note": "",
+ "recommendation": "",
+ "updated": "",
+ "authors": [],
+ "teamView": null,
+ "keyPoints": [
+  "",
+  "",
+  ""
+ ],
+ "eventPath": [
+  {
+   "text": "",
+   "rule": null,
+   "kill": {
+    "text": "",
+    "rule": null
+   },
+   "component": "MiVoG"
+  },
+  {
+   "text": "",
+   "rule": null,
+   "kill": {
+    "text": "",
+    "rule": null
+   },
+   "component": "PVCA"
+  }
+ ],
+ "misperceptions": [
+  "",
+  "",
+  ""
+ ],
+ "risks": [
+  {
+   "type": "Operational",
+   "text": "",
+   "component": "PVCA"
+  },
+  {
+   "type": "Financial",
+   "text": "",
+   "component": "MiVoG"
+  }
+ ],
+ "nextSteps": [
+  "",
+  "",
+  ""
+ ],
+ "moat": {
+  "customerCaptivity": "",
+  "proprietaryProcess": "",
+  "scale": ""
+ },
+ "kpis": {}
+}
