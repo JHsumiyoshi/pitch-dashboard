@@ -1,0 +1,7 @@
+# keep raw course workbooks out of a public repository
+models/
+*.xlsx
+*.xlsm
+__pycache__/
+.DS_Store
+node_modules/
